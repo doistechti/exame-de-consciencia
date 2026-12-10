@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparação para a confissão</title>
+<meta name="description" content="Exame de consciência para a confissão — Paróquia Santa Luzia, Gardênia Azul.">
+<meta name="theme-color" content="#f4f9fe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header><div class="wrap">
+  <a class="brand" href="#exame">
+    <svg class="cross" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 3v26M8 11h16"/></svg>
+    Santa Luzia · Gardênia Azul
+  </a>
+  <nav aria-label="Principal">
+    <a href="#exame" data-v="exame">Exame de consciência</a>
+    <a href="#oracoes" data-v="oracoes">Orações</a>
+    <a href="#meus-pecados" data-v="meus-pecados">Meus pecados</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+
+<section id="v-exame" hidden>
+  <div class="hero">
+    <h1>Preparação para a confissão</h1>
+    <p>Paróquia Santa Luzia · Gardênia Azul. Peça ao Espírito Santo a graça de reconhecer seus pecados com sinceridade. Abra cada mandamento e marque as perguntas que ajudam a recordar o que deseja confessar. Suas marcações ficam salvas apenas neste aparelho.</p>
+    <div class="verse">“Se confessarmos os nossos pecados, Deus é fiel e justo para nos perdoar.”<small>1 JOÃO 1,9</small></div>
+  </div>
+  <div class="bar">
+    <h2>Mandamentos</h2>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="status" id="status">Nada marcado ainda</span>
+      <button class="btn" id="clear" type="button">Limpar</button>
+      <a class="btn p" href="#meus-pecados">Ver minha lista</a>
+    </div>
+  </div>
+  <div id="cmds"></div>
+  <p class="note">Este exame é um auxílio, não uma lista obrigatória nem exaustiva; considere sua idade, estado de vida, consciência e responsabilidades.</p>
+</section>
+<section id="v-oracoes" hidden>
+  <div class="sect">
+    <h1>Orações e orientações</h1>
+    
+    <h2 style="font-size:26px;margin-top:22px">Para me preparar</h2>
+    <p style="color:var(--ink)">Na confissão, apresente seus pecados com simplicidade e sinceridade. Para pecados graves, indique sua espécie e número, na medida do possível. Ouça o conselho do sacerdote, acolha a penitência e receba a absolvição com confiança na misericórdia de Deus.</p>
+    <div id="prayers"></div>
+  </div>
+</section>
+<section id="v-meus-pecados" hidden>
+  <div class="sect">
+    <h1>Meus pecados</h1>
+    <p>Sua lista pessoal, reunida a partir do que você marcou. Leve-a em mente (ou anotada) para a confissão.</p>
+    <div class="actions">
+      <a class="btn" href="#exame">Voltar ao exame</a>
+      <button class="btn" id="copy" type="button">Copiar lista</button>
+      <button class="btn" id="clear2" type="button">Limpar tudo</button>
+    </div>
+    <div id="list"></div>
+    <p class="priv">Esta lista fica somente neste aparelho e navegador; ninguém mais a vê. Depois de confessar, limpe-a.</p>
+  </div>
+</section>
+</main>
+
+<footer style="margin-top:40px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute)">
+  <div class="wrap"><b style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink)">Preparação para a confissão</b><br>Paróquia Santa Luzia · Gardênia Azul<br>Este exame é pessoal: pode ser levado ao confessionário como lembrete. Não é necessário entregá-lo ao sacerdote.</div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
