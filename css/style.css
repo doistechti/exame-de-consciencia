@@ -82,6 +82,7 @@ body[data-view=exame] main.wrap{padding-top:32px;padding-bottom:140px}
 
 /* ===== Início ===== */
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{flex:1 1 220px}
 .micro{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:.82rem;margin-top:18px}
 .micro svg{width:16px;height:16px;flex:none}
 .micro.center{justify-content:center;text-align:center;margin-top:26px}
