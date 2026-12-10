@@ -1,77 +1,158 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-size="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preparação para a confissão</title>
-<meta name="description" content="Exame de consciência para a confissão — Paróquia Santa Luzia, Gardênia Azul.">
+<title>Exame de consciência — preparação para a confissão</title>
+<meta name="description" content="Exame de consciência passo a passo para preparar a confissão: um mandamento por vez, lista pessoal salva só no seu aparelho e orações.">
+<meta name="claude:search" content="Página católica para preparar a confissão: exame de consciência guiado, um mandamento por tela, com numeração romana, perguntas marcáveis, barra de progresso, lista pessoal com anotações salva só no aparelho, tamanho de texto ajustável e orações. Visual claro em azul suave com cartões brancos.">
 <meta name="theme-color" content="#f4f9fe">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-view="inicio">
 <a class="skip" href="#main">Ir para o conteúdo</a>
-<header><div class="wrap">
-  <a class="brand" href="#exame">
-    <svg class="cross" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 3v26M8 11h16"/></svg>
-    Santa Luzia · Gardênia Azul
-  </a>
-  <nav aria-label="Principal">
-    <a href="#exame" data-v="exame">Exame de consciência</a>
+
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="#inicio" aria-label="Exame de consciência — início">
+      <svg class="cross" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 3v26M9 11h14"/></svg>
+      <span>Exame de consciência</span>
+    </a>
+    <button class="size-btn" id="size" type="button" aria-label="Tamanho do texto: médio">
+      <span aria-hidden="true"><small>A</small>A</span>
+    </button>
+  </div>
+
+  <div class="wrap intro" id="intro">
+    <p class="eyebrow">Sacramento da Reconciliação</p>
+    <h1>Preparação para a <em>confissão</em></h1>
+  </div>
+
+  <div class="wrap lead-wrap">
+    <p class="lead">Peça ao Espírito Santo a graça de reconhecer seus pecados com sinceridade. Abra cada mandamento e marque as perguntas que ajudam a recordar o que deseja confessar.</p>
+    <p class="lead lead-2">Suas marcações ficam salvas apenas neste aparelho.</p>
+  </div>
+
+  <nav class="wrap tabs" aria-label="Principal">
+    <a href="#exame" data-v="exame">Exame</a>
+    <a href="#lista" data-v="lista">Minha lista <b class="badge" id="badge" hidden>0</b></a>
     <a href="#oracoes" data-v="oracoes">Orações</a>
-    <a href="#meus-pecados" data-v="meus-pecados">Meus pecados</a>
   </nav>
-</div></header>
+</header>
 
-<main id="main" class="wrap">
+<main id="main" class="wrap" tabindex="-1">
 
-<section id="v-exame" hidden>
-  <div class="hero">
-    <h1>Preparação para a confissão</h1>
-    <p>Paróquia Santa Luzia · Gardênia Azul. Peça ao Espírito Santo a graça de reconhecer seus pecados com sinceridade. Abra cada mandamento e marque as perguntas que ajudam a recordar o que deseja confessar. Suas marcações ficam salvas apenas neste aparelho.</p>
-    <div class="verse">“Se confessarmos os nossos pecados, Deus é fiel e justo para nos perdoar.”<small>1 JOÃO 1,9</small></div>
-  </div>
-  <div class="bar">
-    <h2>Mandamentos</h2>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <span class="status" id="status">Nada marcado ainda</span>
-      <button class="btn" id="clear" type="button">Limpar</button>
-      <a class="btn p" href="#meus-pecados">Ver minha lista</a>
+  <!-- INÍCIO -->
+  <section id="v-inicio" hidden>
+    <div class="cta">
+      <a class="btn primary big" id="start" href="#exame-1">Começar o exame</a>
+      <a class="btn ghost big" id="seelist" href="#lista" hidden>Ver minha lista</a>
     </div>
-  </div>
-  <div id="cmds"></div>
-  <p class="note">Este exame é um auxílio, não uma lista obrigatória nem exaustiva; considere sua idade, estado de vida, consciência e responsabilidades.</p>
-</section>
-<section id="v-oracoes" hidden>
-  <div class="sect">
-    <h1>Orações e orientações</h1>
-    
-    <h2 style="font-size:26px;margin-top:22px">Para me preparar</h2>
-    <p style="color:var(--ink)">Na confissão, apresente seus pecados com simplicidade e sinceridade. Para pecados graves, indique sua espécie e número, na medida do possível. Ouça o conselho do sacerdote, acolha a penitência e receba a absolvição com confiança na misericórdia de Deus.</p>
-    <div id="prayers"></div>
-  </div>
-</section>
-<section id="v-meus-pecados" hidden>
-  <div class="sect">
-    <h1>Meus pecados</h1>
-    <p>Sua lista pessoal, reunida a partir do que você marcou. Leve-a em mente (ou anotada) para a confissão.</p>
-    <div class="actions">
-      <a class="btn" href="#exame">Voltar ao exame</a>
-      <button class="btn" id="copy" type="button">Copiar lista</button>
-      <button class="btn" id="clear2" type="button">Limpar tudo</button>
+
+    <h2 class="label">Como funciona</h2>
+    <ol class="how">
+      <li><span class="rn" aria-hidden="true">I</span><div><h3>Reze</h3><p>Peça luz a Deus para conhecer seus pecados e coragem para confessá-los.</p></div></li>
+      <li><span class="rn" aria-hidden="true">II</span><div><h3>Examine</h3><p>Marque o que se aplica a você. Não é uma lista obrigatória nem exaustiva: considere sua idade, seu estado de vida e sua consciência.</p></div></li>
+      <li><span class="rn" aria-hidden="true">III</span><div><h3>Confesse</h3><p>Leve sua lista como lembrete. Não é preciso entregá-la ao sacerdote.</p></div></li>
+    </ol>
+
+    <figure class="verse">
+      <div class="orn" aria-hidden="true">✢</div>
+      <blockquote>“Se confessarmos os nossos pecados, Deus é fiel e justo para nos perdoar.”</blockquote>
+      <figcaption>1 João 1,9</figcaption>
+    </figure>
+  </section>
+
+  <!-- EXAME -->
+  <section id="v-exame" hidden>
+    <div class="progress">
+      <div class="progress-top">
+        <span id="step-label" class="step-label"></span>
+        <span id="step-count" class="step-count"></span>
+      </div>
+      <div class="segs" id="segs" role="group" aria-label="Etapas do exame"></div>
+    </div>
+
+    <article class="stage" id="stage" aria-labelledby="stage-title">
+      <div class="stage-head">
+        <span class="bignum" id="bignum" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow" id="stage-eyebrow"></p>
+          <h1 id="stage-title"></h1>
+        </div>
+      </div>
+      <p class="hint">Marque o que se aplica a você.</p>
+      <div class="opts" id="opts"></div>
+    </article>
+
+    <div class="bar" id="bar">
+      <div class="wrap bar-in">
+        <button class="btn ghost" id="prev" type="button">Voltar</button>
+        <span class="bar-status" id="bar-status" aria-live="polite"></span>
+        <button class="btn primary" id="next" type="button">Próximo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA -->
+  <section id="v-lista" hidden>
+    <div class="page-head">
+      <h1>Minha lista</h1>
+      <p class="lead" id="list-sum"></p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="veil" type="button" aria-pressed="false">Ocultar</button>
+      <button class="btn" id="copy" type="button">Copiar</button>
+      <button class="btn" id="print" type="button" hidden>Imprimir</button>
+      <button class="btn danger" id="clear" type="button">Limpar tudo</button>
     </div>
     <div id="list"></div>
-    <p class="priv">Esta lista fica somente neste aparelho e navegador; ninguém mais a vê. Depois de confessar, limpe-a.</p>
-  </div>
-</section>
+
+    <div class="notes" id="notes-box">
+      <label for="notes">Anotações pessoais <span class="opt-tag">opcional</span></label>
+      <textarea id="notes" rows="4" placeholder="Algo mais que queira lembrar de dizer…"></textarea>
+    </div>
+
+    <div class="next-step" id="after-list">
+      <a class="btn ghost" href="#exame">Voltar ao exame</a>
+      <a class="btn primary" href="#oracoes">Estou pronto(a) para confessar</a>
+    </div>
+    <p class="micro center">Esta lista é pessoal e fica só neste aparelho. Depois da confissão, você pode limpá-la.</p>
+  </section>
+
+  <!-- ORAÇÕES -->
+  <section id="v-oracoes" hidden>
+    <div class="page-head">
+      <h1>Orações e orientações</h1>
+    </div>
+    <article class="prose">
+      <h2 class="label">Para me preparar</h2>
+      <p>Na confissão, apresente seus pecados com simplicidade e sinceridade. Para pecados graves, indique sua espécie e número, na medida do possível. Ouça o conselho do sacerdote, acolha a penitência e receba a absolvição com confiança na misericórdia de Deus.</p>
+    </article>
+    <article class="prayer">
+      <div class="orn" aria-hidden="true">✢</div>
+      <h2>Ato de contrição</h2>
+      <p>Meu Deus, porque sois infinitamente bom e vos amo de todo o meu coração, pesa-me de vos ter ofendido e, com o auxílio da vossa divina graça, proponho firmemente emendar-me e nunca mais vos tornar a ofender. Peço e espero o perdão das minhas culpas pela vossa infinita misericórdia. Amém.</p>
+    </article>
+    <div class="next-step">
+      <a class="btn ghost" href="#lista">Ver minha lista</a>
+    </div>
+  </section>
 </main>
 
-<footer style="margin-top:40px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute)">
-  <div class="wrap"><b style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink)">Preparação para a confissão</b><br>Paróquia Santa Luzia · Gardênia Azul<br>Este exame é pessoal: pode ser levado ao confessionário como lembrete. Não é necessário entregá-lo ao sacerdote.</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" id="toast-act" class="toast-act" hidden></button>
+</div>
+
+<footer class="foot">
+  <div class="wrap"><div class="orn" aria-hidden="true">✢</div>Um momento de silêncio, oração e encontro com a misericórdia de Deus.</div>
 </footer>
 
+<script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
