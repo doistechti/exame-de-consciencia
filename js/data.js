@@ -1,5 +1,9 @@
 /* Conteúdo do exame. Edite aqui as perguntas.
-   Cada item: { t: título, i: [perguntas], k: símbolo opcional (sem numeração) } */
+   Cada item: { t: título, i: [perguntas], k: símbolo opcional (sem numeração),
+   g: "igreja" para os mandamentos da Igreja, d: texto de apresentação opcional,
+   s: abertura de seção opcional { t, p: [parágrafos], imp } }
+   As marcações são salvas pela posição ("etapa-pergunta"): inclua perguntas novas
+   no fim da lista. Ao inserir ou reordenar etapas, ajuste a migração em js/app.js. */
 const CMDS=[
 {t:"Amar a Deus sobre todas as coisas",i:[
 "Deixei a oração de lado por descuido ou indiferença?",
@@ -70,6 +74,43 @@ const CMDS=[
 "Desejei obter bens alheios por meios injustos?",
 "Deixei a comparação e a ganância dominarem minhas escolhas?",
 "Fui ingrato pelo que tenho e indiferente à partilha?"]},
+{t:"Participar da Missa aos domingos e dias santos de guarda",g:"igreja",
+s:{t:"Os 5 mandamentos da Igreja",p:[
+"Os Mandamentos da Igreja nos ajudam a viver nossa fé de maneira concreta, fortalecendo nossa comunhão com Deus, nossa participação na comunidade e nosso compromisso com a vida cristã.",
+"Leia cada pergunta com sinceridade e marque as situações que reconhece em sua vida e deseja apresentar a Deus na Confissão."],
+imp:"Nem toda situação marcada constitui necessariamente pecado mortal. Para isso, é necessário haver matéria grave, pleno conhecimento e consentimento deliberado."},
+d:"A Eucaristia é o centro da vida cristã. Participar da Santa Missa é encontrar-se com Jesus Cristo, alimentar nossa fé e fortalecer a comunhão com os irmãos.",i:[
+"Faltei à Missa aos domingos ou dias santos de guarda, por minha própria vontade e sem motivo sério?",
+"Deixei de participar da Missa por preguiça, comodismo ou falta de interesse?",
+"Cheguei muito atrasado ou saí antes do término da Missa deliberadamente, sem necessidade?",
+"Durante a Missa, mantive voluntariamente atitudes de desrespeito ou distraí outras pessoas?",
+"Tenho tratado a participação na Eucaristia como algo sem importância em minha vida?"]},
+{t:"Confessar-se ao menos uma vez por ano",g:"igreja",
+d:"A Confissão é um encontro com a misericórdia de Deus. Por meio desse sacramento, reconhecemos nossas fraquezas, recebemos o perdão e encontramos forças para recomeçar.",i:[
+"Deixei passar mais de um ano sem confessar pecados graves que reconhecia ter cometido?",
+"Evitei procurar a Confissão por orgulho ou por não querer abandonar um pecado?",
+"Escondi conscientemente algum pecado grave durante a Confissão?",
+"Confessei-me sem verdadeiro arrependimento ou sem intenção de abandonar o pecado?",
+"Deixei de reparar, na medida do possível, algum mal que causei ao próximo?"]},
+{t:"Receber a Eucaristia ao menos pela Páscoa da Ressurreição",g:"igreja",
+d:"Na Sagrada Comunhão, recebemos o próprio Jesus Cristo. A Igreja nos convida a participar frequentemente desse alimento espiritual, sempre com fé, respeito e a devida preparação.",i:[
+"Deixei de receber a Sagrada Comunhão durante o período prescrito pela Igreja, sem motivo legítimo?",
+"Recebi a Comunhão sabendo que estava em pecado mortal, sem antes procurar a Confissão sacramental?",
+"Aproximei-me da Eucaristia de maneira conscientemente irreverente?",
+"Tenho negligenciado a preparação espiritual para receber Jesus na Eucaristia?"]},
+{t:"Jejuar e abster-se de carne conforme manda a Santa Mãe Igreja",g:"igreja",
+d:"O jejum, a abstinência e a penitência nos ajudam a crescer no domínio de nós mesmos, na conversão do coração e na solidariedade com os que sofrem. Essas práticas devem ser vividas com amor, e não apenas como obrigações externas.",i:[
+"Deixei voluntariamente de observar o jejum obrigatório na Quarta-feira de Cinzas ou na Sexta-feira Santa, estando sujeito a essa obrigação?",
+"Comi carne deliberadamente na Quarta-feira de Cinzas ou na Sexta-feira Santa, sem motivo legítimo?",
+"Deixei de observar a penitência das sextas-feiras, conforme as normas da Igreja, sem motivo justo?",
+"Tenho desprezado conscientemente o sentido cristão da penitência e da conversão?"]},
+{t:"Ajudar a Igreja em suas necessidades",g:"igreja",
+d:"A Igreja é nossa família na fé. Todos somos chamados a colaborar com sua missão, conforme nossas possibilidades, oferecendo tempo, talentos, serviços e recursos materiais. A contribuição deve nascer do amor e da corresponsabilidade, nunca da imposição.",i:[
+"Deixei de contribuir com as necessidades da Igreja mesmo tendo condições e reconhecendo essa responsabilidade?",
+"Tenho sido indiferente às necessidades concretas da minha comunidade paroquial?",
+"Recusei ajudar em alguma necessidade importante da Igreja por puro egoísmo, apesar de poder fazê-lo?",
+"Utilizei indevidamente recursos, doações ou bens destinados à Igreja?",
+"Tenho deixado de colocar meus dons e capacidades a serviço do próximo por comodismo ou indiferença?"]},
 {t:"Amor ao próximo e deveres de vida",k:"✦",i:[
 "Deixei de ajudar quem precisava quando estava ao meu alcance?",
 "Fui omisso diante de uma injustiça que poderia enfrentar com prudência?",
@@ -77,6 +118,16 @@ const CMDS=[
 "Recusei pedir perdão ou reparar o mal que causei?",
 "Há algum pecado grave que ainda não confessei por vergonha ou ocultação deliberada?"]}
 ];
+
+/* Reflexão final, mostrada na última etapa do exame. */
+const REFLEXAO={
+t:"Reflexão final",
+p:["Os Mandamentos da Igreja não são apenas regras a cumprir. São caminhos que nos ajudam a permanecer unidos a Cristo e à comunidade.",
+"Ao concluir este exame de consciência, pergunte a si mesmo:"],
+q:"Tenho vivido minha fé apenas por obrigação ou tenho procurado amar verdadeiramente a Deus e à sua Igreja?",
+f:"Que este momento de reflexão seja uma oportunidade de conversão, confiança na misericórdia divina e renovação do compromisso com Jesus Cristo.",
+oracao:"Senhor, dai-me um coração sincero para reconhecer minhas faltas, humildade para pedir perdão e coragem para recomeçar. Amém."
+};
 
 /* Opções da pesquisa "O que faria sentido em um app católico?".
    Se mudar a ordem, as respostas já gravadas continuam com o texto original. */
