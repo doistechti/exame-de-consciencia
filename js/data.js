@@ -12,7 +12,8 @@ const CMDS=[
 "Usei o nome de Deus, de Jesus ou dos santos com desrespeito?",
 "Blasfemei ou fiz juramentos falsos?",
 "Fiz promessas religiosas de modo irresponsável?",
-"Usei a religião para manipular ou prejudicar alguém?"]},
+"Usei a religião para manipular ou prejudicar alguém?",
+"Falei mal da Igreja ou do Papa?"]},
 {t:"Guardar domingos e festas de guarda",i:[
 "Faltei à Missa dominical ou de preceito sem motivo sério?",
 "Participei da Missa sem atenção ou respeito, por escolha deliberada?",
@@ -24,7 +25,8 @@ const CMDS=[
 "Fui negligente na educação, no sustento ou na presença junto aos filhos?",
 "Fui autoritário, injusto ou indiferente dentro de casa?",
 "Falhei no respeito aos deveres legítimos da vida comunitária?",
-"Deixei conflitos familiares se agravarem por orgulho ou falta de diálogo?"]},
+"Deixei conflitos familiares se agravarem por orgulho ou falta de diálogo?",
+"Faltei com respeito às minhas autoridades responsáveis na minha formação?"]},
 {t:"Não matar",i:[
 "Agredi alguém com palavras, gestos ou atitudes?",
 "Guardei rancor, ódio ou desejo de vingança?",
@@ -32,7 +34,9 @@ const CMDS=[
 "Coloquei minha vida ou a de outros em risco por imprudência?",
 "Fui indiferente a pessoas doentes, frágeis ou em sofrimento?",
 "Incentivei violência ou tratei a vida humana como descartável?",
-"Deixei de buscar reconciliação quando isso era possível e prudente?"]},
+"Deixei de buscar reconciliação quando isso era possível e prudente?",
+"Desejei a morte de outras pessoas ou a minha?",
+"Incentivei ou defendi o aborto?"]},
 {t:"Não pecar contra a castidade",i:[
 "Tratei outra pessoa como objeto de prazer, sem respeitar sua dignidade?",
 "Procurei deliberadamente pornografia ou conteúdos que alimentam a exploração sexual?",
@@ -58,7 +62,9 @@ const CMDS=[
 {t:"Não desejar a mulher do próximo",i:[
 "Alimentei voluntariamente desejos de infidelidade?",
 "Cultivei fantasias que desrespeitam o compromisso matrimonial de alguém?",
-"Permiti que a cobiça afetiva prejudicasse minha família ou outra família?"]},
+"Permiti que a cobiça afetiva prejudicasse minha família ou outra família?",
+"Desejei e procurei provocar com roupas ou comportamentos das pessoas compromissadas?",
+"Cultivei intrigas para acabar com relacionamentos das pessoas?"]},
 {t:"Não cobiçar as coisas alheias",i:[
 "Alimentei inveja diante das conquistas de outras pessoas?",
 "Desejei obter bens alheios por meios injustos?",
