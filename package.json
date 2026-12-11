@@ -1,0 +1,16 @@
+{
+  "name": "exame-de-consciencia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exame de consciência com API da pesquisa e portal de consulta",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test",
+    "hash-senha": "node scripts/hash-senha.js"
+  }
+}
