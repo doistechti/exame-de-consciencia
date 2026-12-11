@@ -218,6 +218,12 @@ textarea:focus{outline:3px solid #7db4ea;outline-offset:1px;border-color:var(--a
 .foot{padding:34px 0 46px;text-align:center;color:var(--mute);font-size:.84rem}
 .foot .orn{margin-bottom:12px}
 body[data-view=exame] .foot{display:none}
+/* Assinatura do desenvolvedor (mesmo padrão do portal Mater Ecclesiae) */
+.signature{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px}
+.signature-kicker{font:700 .58rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.signature-link{display:inline-flex;border-radius:6px}
+.signature-logo{width:110px;height:auto;filter:brightness(0);opacity:.62;transition:opacity .15s}
+.signature-link:hover .signature-logo{opacity:.9}
 
 @media (min-width:640px){
   .wrap{padding-left:32px;padding-right:32px}
