@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-labelledby="t">
+  <title id="t">Janela em arco com uma cruz iluminada</title>
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3f6"/>
+      <stop offset="1" stop-color="#f4f9fe"/>
+    </linearGradient>
+    <radialGradient id="luz" cx=".5" cy=".38" r=".6">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="raio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="arco">
+      <path d="M110 520V230a130 130 0 0 1 260 0v290z"/>
+    </clipPath>
+  </defs>
+  <rect width="480" height="560" fill="#e8f2fb"/>
+  <path d="M86 540V228a154 154 0 0 1 308 0v312z" fill="#fff" stroke="#9fb9d4" stroke-width="2"/>
+  <g clip-path="url(#arco)">
+    <rect x="100" y="90" width="280" height="440" fill="url(#ceu)"/>
+    <circle cx="240" cy="250" r="230" fill="url(#luz)"/>
+    <g fill="url(#raio)">
+      <path d="M240 250 150 530h40z"/>
+      <path d="M240 250 290 530h45z"/>
+      <path d="M240 250 210 530h30z"/>
+    </g>
+    <path d="M110 300h260M240 100v420" stroke="#9fb9d4" stroke-width="1.5" opacity=".55"/>
+  </g>
+  <path d="M110 520V230a130 130 0 0 1 260 0v290z" fill="none" stroke="#2a6db0" stroke-width="3"/>
+  <g stroke="#1f568e" stroke-width="10" stroke-linecap="round">
+    <path d="M240 168v150M196 214h88"/>
+  </g>
+  <rect x="70" y="520" width="340" height="14" rx="4" fill="#cfe3f6" stroke="#9fb9d4" stroke-width="2"/>
+  <g fill="#2a6db0" opacity=".35">
+    <circle cx="150" cy="150" r="3"/><circle cx="330" cy="170" r="2.5"/><circle cx="360" cy="260" r="2"/><circle cx="125" cy="270" r="2"/>
+  </g>
+</svg>
