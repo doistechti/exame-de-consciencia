@@ -6,7 +6,8 @@
   const ZKEY = "exame-consciencia-tamanho";// tamanho do texto (0, 1, 2)
   const RKEY = "exame-consciencia-revisados"; // etapas marcadas como revisadas
   const PKEY = "exame-consciencia-pesquisa";  // respostas da pesquisa (só no aparelho)
-  const AKEY = "exame-consciencia-avaliacao"; // estrelas: { exame, pesquisa }
+  const AKEY = "exame-consciencia-avaliacao"; // estrelas: { exame, pesquisa, refs }
+  const OKEY = "exame-consciencia-envios";    // fila de envios ao servidor ainda não confirmados
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -44,7 +45,13 @@
   let answers = asArr(store.get(PKEY, []));
   const stars = v => Number.isInteger(v) && v >= 1 && v <= 5 ? v : 0;
   const savedRating = store.get(AKEY, {}) || {};
-  let rating = { exame: stars(savedRating.exame), pesquisa: stars(savedRating.pesquisa) };
+  const REF_RE = /^[A-Za-z0-9_-]{16,64}$/;
+  const savedRefs = savedRating.refs || {};
+  const okRef = v => (typeof v === "string" && REF_RE.test(v) ? v : null);
+  let rating = {
+    exame: stars(savedRating.exame), pesquisa: stars(savedRating.pesquisa),
+    refs: { exame: okRef(savedRefs.exame), pesquisa: okRef(savedRefs.pesquisa) }
+  };
   let sug = new Set();
   let sugOutra = "";
 
@@ -223,9 +230,51 @@
   }
   $("#confessed").addEventListener("click", () => setSheet(true));
   $("#sheet-no").addEventListener("click", () => { setSheet(false); $("#confessed").focus(); });
-  $("#sheet-yes").addEventListener("click", () => { clearAll(); location.hash = "fim"; });
+  $("#sheet-yes").addEventListener("click", () => {
+    clearAll();
+    // Nova confissão, nova avaliação do exame
+    rating.exame = 0; rating.refs.exame = null; store.set(AKEY, rating);
+    location.hash = "fim";
+  });
 
-  /* ---------- Avaliação (estrelas, só no aparelho) ---------- */
+  /* ---------- Envio ao servidor (fila com novas tentativas) ----------
+     Cada envio leva uma referência aleatória: reenviar não duplica o registro.
+     Não enviamos nada que identifique a pessoa. */
+  const uid = () => {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    return [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  };
+  let outbox = asArr(store.get(OKEY, [])).filter(o => o && (o.k === "pesquisa" || o.k === "avaliacao") && o.p && okRef(o.p.ref));
+  let flushing = false;
+  function queue(kind, payload) {
+    outbox = outbox.filter(o => o.p.ref !== payload.ref).concat({ k: kind, p: payload });
+    store.set(OKEY, outbox);
+    flush();
+  }
+  async function flush() {
+    if (flushing || !outbox.length || !/^https?:$/.test(location.protocol)) return;
+    flushing = true;
+    try {
+      for (const item of [...outbox]) {
+        let r;
+        try {
+          r = await fetch("api/" + item.k, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item.p) });
+        } catch (e) { break; } // sem rede: tenta de novo depois
+        // 2xx: gravado. 4xx (exceto 429): inválido, não adianta repetir.
+        if (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 429)) {
+          outbox = outbox.filter(o => o !== item);
+          store.set(OKEY, outbox);
+        } else break;
+      }
+    } finally {
+      flushing = false;
+    }
+  }
+  addEventListener("online", flush);
+
+  /* ---------- Avaliação (estrelas) ---------- */
   function renderStars(key) {
     const n = rating[key] || 0;
     $("#stars-" + key).innerHTML = [1, 2, 3, 4, 5].map(i =>
@@ -237,11 +286,13 @@
     if (!b) return;
     const key = el.dataset.key;
     rating[key] = +b.dataset.n;
+    if (!rating.refs[key]) rating.refs[key] = uid();
     store.set(AKEY, rating);
+    queue("avaliacao", { ref: rating.refs[key], tipo: key, nota: rating[key] });
     renderStars(key);
   }));
 
-  /* ---------- Pesquisa (respostas ficam só no aparelho) ---------- */
+  /* ---------- Pesquisa (cópia no aparelho + envio ao servidor) ---------- */
   const canSend = () => sug.size > 0 || sugOutra.trim().length > 0;
   function updateSend() {
     $("#sug-send").disabled = !canSend();
@@ -263,12 +314,11 @@
   $("#survey").addEventListener("submit", e => {
     e.preventDefault();
     if (!canSend()) return;
-    answers.push({
-      data: new Date().toISOString().slice(0, 10),
-      itens: SUGESTOES.filter((_, i) => sug.has(i)),
-      outra: sugOutra.trim().slice(0, 1000)
-    });
+    const resposta = { itens: SUGESTOES.filter((_, i) => sug.has(i)), outra: sugOutra.trim().slice(0, 1000) };
+    answers.push({ data: new Date().toISOString().slice(0, 10), ...resposta });
     store.set(PKEY, answers);
+    queue("pesquisa", { ref: uid(), ...resposta });
+    rating.pesquisa = 0; rating.refs.pesquisa = null; store.set(AKEY, rating);
     sug = new Set(); sugOutra = "";
     location.hash = "obrigado";
   });
@@ -311,6 +361,7 @@
   }
 
   applySize();
+  flush();
   addEventListener("hashchange", route);
   route();
 })();
