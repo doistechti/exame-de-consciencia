@@ -46,6 +46,9 @@ test("site estático é servido e caminhos fora da lista são bloqueados", async
   assert.match(home.headers.get("content-security-policy"), /default-src 'self'/);
   assert.equal((await fetch(base + "/js/data.js")).status, 200);
   assert.equal((await fetch(base + "/admin/")).status, 200);
+  const logo = await fetch(base + "/img/logo-doistech-branca.png");
+  assert.equal(logo.status, 200);
+  assert.equal(logo.headers.get("content-type"), "image/png");
   for (const p of ["/package.json", "/server/app.js", "/js/../server/app.js", "/js/%2e%2e/server/app.js", "/data/pesquisa.db"]) {
     assert.equal((await fetch(base + p)).status, 404, p);
   }

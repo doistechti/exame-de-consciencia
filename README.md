@@ -21,6 +21,7 @@ A análise de usabilidade que originou o design está em [`docs/ANALISE-UX.md`](
 ```
 index.html        telas (início, exame, lista, orações, fim, pesquisa, obrigado), navegação por #hash
 css/style.css     estilos e tokens de cor (:root)
+img/              imagens (logo da DoisTech na assinatura do rodapé)
 js/data.js        conteúdo: perguntas (CMDS), reflexão final (REFLEXAO) e opções da pesquisa (SUGESTOES)
 js/app.js         lógica e estado do app; fila de envio da pesquisa e das estrelas
 admin/            portal da pesquisa (login + painel)

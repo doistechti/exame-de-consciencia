@@ -13,6 +13,7 @@ COPY scripts ./scripts
 COPY index.html ./
 COPY css ./css
 COPY js ./js
+COPY img ./img
 COPY admin ./admin
 
 # O banco fica em /app/data: monte um volume persistente nesse caminho

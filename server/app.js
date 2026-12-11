@@ -14,7 +14,7 @@ const TYPES = {
   ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
   ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
 };
-const STATIC_PREFIXES = ["/css/", "/js/", "/admin/"];
+const STATIC_PREFIXES = ["/css/", "/js/", "/img/", "/admin/"];
 const CSP_SITE = "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
 const CSP_ADMIN = CSP_SITE + "; frame-ancestors 'none'";
 
