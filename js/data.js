@@ -71,3 +71,17 @@ const CMDS=[
 "Recusei pedir perdão ou reparar o mal que causei?",
 "Há algum pecado grave que ainda não confessei por vergonha ou ocultação deliberada?"]}
 ];
+
+/* Opções da pesquisa "O que faria sentido em um app católico?".
+   Se mudar a ordem, as respostas já gravadas continuam com o texto original. */
+const SUGESTOES=[
+"Lembrete para a confissão e para as missas",
+"Horários de missas e confissões da paróquia",
+"Leituras e evangelho do dia",
+"Terço e outras orações guiadas, com áudio",
+"Via-sacra e novenas com passo a passo",
+"Calendário litúrgico e festas dos santos",
+"Avisos e eventos da comunidade",
+"Trilhas de formação: catequese, Bíblia e catecismo",
+"Pedidos de oração compartilhados"
+];

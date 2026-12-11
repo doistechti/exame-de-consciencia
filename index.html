@@ -33,7 +33,7 @@
 
   <div class="wrap lead-wrap">
     <p class="lead">Peça ao Espírito Santo a graça de reconhecer seus pecados com sinceridade. Abra cada mandamento e marque as perguntas que ajudam a recordar o que deseja confessar.</p>
-    <p class="lead lead-2">Suas marcações ficam salvas apenas neste aparelho.</p>
+    <p class="lead lead-2">Você pode parar e continuar quando quiser. Tudo fica salvo só neste aparelho.</p>
   </div>
 
   <nav class="wrap tabs" aria-label="Principal">
@@ -47,17 +47,17 @@
 
   <!-- INÍCIO -->
   <section id="v-inicio" hidden>
+    <h2 class="label label-first">Antes de começar</h2>
+    <ol class="how">
+      <li><span class="rn" aria-hidden="true">I</span><div><h3>Reze</h3><p>Peça a luz do Espírito Santo para conhecer seus pecados e coragem para confessá-los.</p></div></li>
+      <li><span class="rn" aria-hidden="true">II</span><div><h3>Examine</h3><p>Marque o que se aplica a você. Leva cerca de 10 minutos. Não é uma lista obrigatória nem exaustiva: considere sua idade, seu estado de vida e sua consciência.</p></div></li>
+      <li><span class="rn" aria-hidden="true">III</span><div><h3>Confesse</h3><p>Leve sua lista como lembrete. Não é preciso entregá-la ao sacerdote.</p></div></li>
+    </ol>
+
     <div class="cta">
       <a class="btn primary big" id="start" href="#exame-1">Começar o exame</a>
       <a class="btn ghost big" id="seelist" href="#lista" hidden>Ver minha lista</a>
     </div>
-
-    <h2 class="label">Como funciona</h2>
-    <ol class="how">
-      <li><span class="rn" aria-hidden="true">I</span><div><h3>Reze</h3><p>Peça luz a Deus para conhecer seus pecados e coragem para confessá-los.</p></div></li>
-      <li><span class="rn" aria-hidden="true">II</span><div><h3>Examine</h3><p>Marque o que se aplica a você. Não é uma lista obrigatória nem exaustiva: considere sua idade, seu estado de vida e sua consciência.</p></div></li>
-      <li><span class="rn" aria-hidden="true">III</span><div><h3>Confesse</h3><p>Leve sua lista como lembrete. Não é preciso entregá-la ao sacerdote.</p></div></li>
-    </ol>
 
     <figure class="verse">
       <div class="orn" aria-hidden="true">✢</div>
@@ -71,7 +71,7 @@
     <div class="progress">
       <div class="progress-top">
         <span id="step-label" class="step-label"></span>
-        <span id="step-count" class="step-count"></span>
+        <span id="rev-count" class="step-count"></span>
       </div>
       <div class="segs" id="segs" role="group" aria-label="Etapas do exame"></div>
     </div>
@@ -84,8 +84,9 @@
           <h1 id="stage-title"></h1>
         </div>
       </div>
-      <p class="hint">Marque o que se aplica a você.</p>
+      <p class="hint">Marque o que se aplica a você. Se tiver examinado este mandamento sem marcar nada, use “Revisei este mandamento”.</p>
       <div class="opts" id="opts"></div>
+      <button class="btn review" id="review" type="button" aria-pressed="false">Revisei este mandamento</button>
     </article>
 
     <div class="bar" id="bar">
@@ -120,17 +121,23 @@
       <a class="btn ghost" href="#exame">Voltar ao exame</a>
       <a class="btn primary" href="#oracoes">Estou pronto(a) para confessar</a>
     </div>
-    <p class="micro center">Esta lista é pessoal e fica só neste aparelho. Depois da confissão, você pode limpá-la.</p>
+    <p class="micro center">Esta lista é pessoal e fica só neste aparelho. Depois da confissão, você pode apagá-la.</p>
   </section>
 
-  <!-- ORAÇÕES -->
+  <!-- ORAÇÕES: como me confessar -->
   <section id="v-oracoes" hidden>
     <div class="page-head">
-      <h1>Orações e orientações</h1>
+      <h1>Como me confessar</h1>
     </div>
     <article class="prose">
-      <h2 class="label">Para me preparar</h2>
-      <p>Na confissão, apresente seus pecados com simplicidade e sinceridade. Para pecados graves, indique sua espécie e número, na medida do possível. Ouça o conselho do sacerdote, acolha a penitência e receba a absolvição com confiança na misericórdia de Deus.</p>
+      <ol class="steps">
+        <li>Cumprimente o sacerdote e diga há quanto tempo não se confessa.</li>
+        <li>Apresente seus pecados com simplicidade e sinceridade.</li>
+        <li>Ouça o conselho e acolha a penitência.</li>
+        <li>Reze o ato de contrição.</li>
+        <li>Receba a absolvição com confiança na misericórdia de Deus.</li>
+      </ol>
+      <p class="note">Para pecados graves, indique sua espécie e número, na medida do possível.</p>
     </article>
     <article class="prayer">
       <div class="orn" aria-hidden="true">✢</div>
@@ -139,6 +146,79 @@
     </article>
     <div class="next-step">
       <a class="btn ghost" href="#lista">Ver minha lista</a>
+      <button class="btn primary" id="confessed" type="button" hidden>Já me confessei</button>
+    </div>
+    <div class="sheet" id="sheet" role="alertdialog" aria-labelledby="sheet-t" aria-describedby="sheet-d" hidden>
+      <p class="sheet-t" id="sheet-t">Apagar a lista agora?</p>
+      <p class="sheet-d" id="sheet-d">Ela será removida deste aparelho e não poderá ser recuperada.</p>
+      <div class="sheet-acts">
+        <button class="btn" id="sheet-no" type="button">Ainda não</button>
+        <button class="btn danger-solid" id="sheet-yes" type="button">Apagar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIM -->
+  <section id="v-fim" hidden>
+    <div class="closing">
+      <div class="orn" aria-hidden="true">✢</div>
+      <h1>Que Deus lhe conceda a paz.</h1>
+      <p class="lead" id="fim-msg">Sua lista foi apagada deste aparelho.</p>
+    </div>
+    <div class="rate">
+      <p class="rate-q" id="rate-exame-q">Como foi sua experiência com o exame?</p>
+      <div class="stars" id="stars-exame" data-key="exame" role="group" aria-labelledby="rate-exame-q"></div>
+      <p class="rate-l" id="stars-exame-l" aria-live="polite"></p>
+    </div>
+    <article class="prose invite">
+      <h2>Ajude a melhorar este app</h2>
+      <p>Conte o que faria sentido em um app católico. Leva um minuto.</p>
+      <a class="btn primary" href="#pesquisa">Responder pesquisa</a>
+    </article>
+    <div class="next-step center">
+      <a class="btn ghost" href="#inicio">Voltar ao início</a>
+    </div>
+  </section>
+
+  <!-- PESQUISA -->
+  <section id="v-pesquisa" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Pesquisa rápida</p>
+      <h1>O que faria sentido em um app católico?</h1>
+      <p class="lead">Marque quantas quiser. Não pedimos nome nem contato.</p>
+    </div>
+    <form id="survey" novalidate>
+      <fieldset class="stage sug">
+        <legend class="sr-only">Sugestões</legend>
+        <div class="opts" id="sug-opts"></div>
+      </fieldset>
+      <div class="notes">
+        <label for="sug-outra">Outra sugestão <span class="opt-tag">opcional</span></label>
+        <textarea id="sug-outra" rows="3" maxlength="1000" placeholder="Escreva aqui sua ideia…"></textarea>
+      </div>
+      <div class="next-step">
+        <a class="btn ghost" href="#inicio">Agora não</a>
+        <button class="btn primary" id="sug-send" type="submit" disabled>Escolha ao menos uma</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- OBRIGADO -->
+  <section id="v-obrigado" hidden>
+    <div class="page-head">
+      <h1>Sugestão anotada</h1>
+      <p class="lead">Obrigado por ajudar a pensar os próximos passos deste app.</p>
+    </div>
+    <article class="prose" id="sug-resumo"></article>
+    <div class="rate">
+      <p class="rate-q" id="rate-pesquisa-q">Como foi responder à pesquisa?</p>
+      <div class="stars" id="stars-pesquisa" data-key="pesquisa" role="group" aria-labelledby="rate-pesquisa-q"></div>
+      <p class="rate-l" id="stars-pesquisa-l" aria-live="polite"></p>
+    </div>
+    <p class="micro center" id="sug-count"></p>
+    <div class="next-step">
+      <a class="btn ghost" href="#pesquisa">Enviar outra sugestão</a>
+      <a class="btn primary" href="#inicio">Voltar ao início</a>
     </div>
   </section>
 </main>
