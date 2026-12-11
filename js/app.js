@@ -19,6 +19,22 @@
   const valid = id => { const m = /^(\d+)-(\d+)$/.exec(id); return m && CMDS[+m[1]] && CMDS[+m[1]].i[+m[2]] != null; };
   const clamp = n => Math.min(Math.max(n, 0), total - 1);
 
+  /* Migração do conteúdo: a versão 2 inseriu os 5 mandamentos da Igreja antes de
+     "Amor ao próximo", que passou da etapa 10 para a 15 (contando de 0). */
+  const CVKEY = "exame-consciencia-conteudo";
+  if ((+store.get(CVKEY, 1) || 1) < 2) {
+    const moved = CMDS.findIndex(c => c.k);
+    const mv = ci => (ci === 10 ? moved : ci);
+    const ids = (store.get(KEY, []) || []).map(id => {
+      const m = /^(\d+)-(\d+)$/.exec(id);
+      return m ? mv(+m[1]) + "-" + m[2] : id;
+    });
+    store.set(KEY, ids);
+    store.set(RKEY, (store.get(RKEY, []) || []).map(mv));
+    store.set(SKEY, mv(+store.get(SKEY, 0) || 0));
+    store.set(CVKEY, 2);
+  }
+
   let sel = new Set((store.get(KEY, []) || []).filter(valid));
   let notes = String(store.get(NKEY, "") || "");
   let step = clamp(+store.get(SKEY, 0) || 0);
@@ -35,9 +51,13 @@
   const saveSel = () => store.set(KEY, [...sel]);
   const saveRev = () => store.set(RKEY, [...rev]);
   const countIn = ci => CMDS[ci].i.filter((_, qi) => sel.has(ci + "-" + qi)).length;
-  const label = ci => CMDS[ci].k ? "Além dos mandamentos" : (ci + 1) + "º mandamento";
+  // Número do mandamento dentro do seu grupo (Deus ou Igreja), a partir de 1
+  const nth = ci => CMDS.slice(0, ci + 1).filter(c => !c.k && c.g === CMDS[ci].g).length;
+  const ordinal = ci => nth(ci) + "º mandamento" + (CMDS[ci].g === "igreja" ? " da Igreja" : "");
+  const label = ci => CMDS[ci].k ? "Além dos mandamentos" : ordinal(ci);
   const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
-  const num = ci => CMDS[ci].k || ROMAN[ci] || (ci + 1);
+  const num = ci => CMDS[ci].k || ROMAN[nth(ci) - 1] || nth(ci);
+  const groupStart = ci => ci > 0 && !CMDS[ci].k && CMDS[ci].g !== CMDS[ci - 1].g;
   const check = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
   const plural = (n, a, b) => n === 1 ? a : b;
 
@@ -78,7 +98,7 @@
     $("#segs").innerHTML = CMDS.map((c, ci) => {
       const n = countIn(ci);
       const r = rev.has(ci);
-      const cls = (ci === step ? "cur " : "") + (r ? "rev " : "") + (n ? "has" : "");
+      const cls = (ci === step ? "cur " : "") + (r ? "rev " : "") + (groupStart(ci) ? "gs " : "") + (n ? "has" : "");
       return `<button type="button" class="seg ${cls}" data-go="${ci}" aria-label="${esc(label(ci))}: ${esc(c.t)}${n ? ", " + n + " " + plural(n, "marcado", "marcados") : ""}${r ? ", revisado" : ""}"${ci === step ? ' aria-current="step"' : ""}></button>`;
     }).join("");
   }
@@ -95,7 +115,18 @@
     const c = CMDS[step];
     $("#step-label").textContent = `Etapa ${step + 1} de ${total}`;
     $("#bignum").textContent = num(step);
-    $("#stage-eyebrow").textContent = c.k ? "Para finalizar" : (step + 1) + "º mandamento";
+    $("#stage-eyebrow").textContent = c.k ? "Para finalizar" : ordinal(step);
+    $("#section-intro").hidden = !c.s;
+    $("#section-intro").innerHTML = c.s
+      ? `<h2>${esc(c.s.t)}</h2>${c.s.p.map(t => `<p>${esc(t)}</p>`).join("")}${c.s.imp ? `<p class="imp"><b>Importante:</b> ${esc(c.s.imp)}</p>` : ""}`
+      : "";
+    $("#stage-desc").hidden = !c.d;
+    $("#stage-desc").textContent = c.d || "";
+    const last = step === total - 1;
+    $("#reflexao").hidden = !last;
+    $("#reflexao").innerHTML = last
+      ? `<h2>${esc(REFLEXAO.t)}</h2>${REFLEXAO.p.map(t => `<p>${esc(t)}</p>`).join("")}<p class="q">${esc(REFLEXAO.q)}</p><p>${esc(REFLEXAO.f)}</p><p class="oracao">“${esc(REFLEXAO.oracao)}”</p>`
+      : "";
     $("#stage-title").textContent = c.t;
     $("#opts").innerHTML = c.i.map((q, qi) => {
       const id = step + "-" + qi;
@@ -127,7 +158,7 @@
     CMDS.forEach((c, ci) => {
       const its = c.i.filter((_, qi) => sel.has(ci + "-" + qi));
       if (!its.length) return;
-      t += `${c.k ? "" : (ci + 1) + "º "}${c.t}\n` + its.map(q => "- " + q).join("\n") + "\n\n";
+      t += `${c.k ? "" : label(ci) + ": "}${c.t}\n` + its.map(q => "- " + q).join("\n") + "\n\n";
     });
     if (notes.trim()) t += "Anotações:\n" + notes.trim() + "\n";
     return t.trim();

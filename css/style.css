@@ -106,6 +106,7 @@ body[data-view=exame] main.wrap{padding-top:32px;padding-bottom:140px}
 .seg::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;background:var(--line);transition:background .2s}
 .seg.has::before{background:#8cbbe8}
 .seg.rev::before{background:var(--acc-d)}
+.seg.gs{margin-left:6px}
 .seg.cur::before{background:var(--acc);top:10px;height:10px}
 
 .stage{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px 18px 14px}
@@ -127,6 +128,16 @@ body[data-view=exame] main.wrap{padding-top:32px;padding-bottom:140px}
 .opt:has(input:checked){background:var(--tint)}
 .opt .txt{font-size:1.12rem;line-height:1.5}
 .btn.review{width:100%;margin:12px 0 4px}
+.stage-desc{color:var(--mute);font-size:1.02rem;margin:16px 4px 0}
+.section-intro{background:var(--tint);border:1px solid var(--tint-2);border-radius:18px;padding:20px 20px 18px;margin-bottom:16px}
+.section-intro h2{font-size:1.6rem;color:var(--acc-d);margin-bottom:8px}
+.section-intro p{margin-top:8px}
+.section-intro .imp{font-size:.95rem;color:var(--ink)}
+.reflexao{margin-top:16px}
+.reflexao h2{font-size:1.7rem}
+.reflexao p{font:400 1.05rem/1.6 var(--read);margin-top:10px}
+.reflexao .q{font:italic 600 1.25rem/1.45 var(--display);color:var(--acc-d)}
+.reflexao .oracao{font:italic 500 1.25rem/1.5 var(--display)}
 
 /* ===== Barra inferior ===== */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
