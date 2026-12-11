@@ -4,6 +4,9 @@
   const NKEY = "exame-consciencia-notas";  // anotações pessoais
   const SKEY = "exame-consciencia-passo";  // última etapa aberta
   const ZKEY = "exame-consciencia-tamanho";// tamanho do texto (0, 1, 2)
+  const RKEY = "exame-consciencia-revisados"; // etapas marcadas como revisadas
+  const PKEY = "exame-consciencia-pesquisa";  // respostas da pesquisa (só no aparelho)
+  const AKEY = "exame-consciencia-avaliacao"; // estrelas: { exame, pesquisa }
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,8 +23,17 @@
   let notes = String(store.get(NKEY, "") || "");
   let step = clamp(+store.get(SKEY, 0) || 0);
   let size = [0, 1, 2].includes(+store.get(ZKEY, 1)) ? +store.get(ZKEY, 1) : 1;
+  let rev = new Set((store.get(RKEY, []) || []).filter(n => Number.isInteger(n) && CMDS[n]));
+  const asArr = v => Array.isArray(v) ? v : [];
+  let answers = asArr(store.get(PKEY, []));
+  const stars = v => Number.isInteger(v) && v >= 1 && v <= 5 ? v : 0;
+  const savedRating = store.get(AKEY, {}) || {};
+  let rating = { exame: stars(savedRating.exame), pesquisa: stars(savedRating.pesquisa) };
+  let sug = new Set();
+  let sugOutra = "";
 
   const saveSel = () => store.set(KEY, [...sel]);
+  const saveRev = () => store.set(RKEY, [...rev]);
   const countIn = ci => CMDS[ci].i.filter((_, qi) => sel.has(ci + "-" + qi)).length;
   const label = ci => CMDS[ci].k ? "Além dos mandamentos" : (ci + 1) + "º mandamento";
   const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
@@ -56,7 +68,8 @@
     b.hidden = !sel.size;
     b.textContent = sel.size;
     $("#seelist").hidden = !sel.size;
-    $("#start").textContent = (sel.size || step > 0) ? "Continuar o exame" : "Começar o exame";
+    $("#seelist").textContent = `Ver minha lista (${sel.size})`;
+    $("#start").textContent = (sel.size || step > 0) ? `Continuar na etapa ${step + 1}` : "Começar o exame";
     $("#start").setAttribute("href", "#exame-" + (step + 1));
   }
 
@@ -64,13 +77,16 @@
   function renderSegs() {
     $("#segs").innerHTML = CMDS.map((c, ci) => {
       const n = countIn(ci);
-      const cls = (ci === step ? "cur " : "") + (n ? "has" : "");
-      return `<button type="button" class="seg ${cls}" data-go="${ci}" aria-label="${esc(label(ci))}: ${esc(c.t)}${n ? ", " + n + " " + plural(n, "marcado", "marcados") : ""}"${ci === step ? ' aria-current="step"' : ""}></button>`;
+      const r = rev.has(ci);
+      const cls = (ci === step ? "cur " : "") + (r ? "rev " : "") + (n ? "has" : "");
+      return `<button type="button" class="seg ${cls}" data-go="${ci}" aria-label="${esc(label(ci))}: ${esc(c.t)}${n ? ", " + n + " " + plural(n, "marcado", "marcados") : ""}${r ? ", revisado" : ""}"${ci === step ? ' aria-current="step"' : ""}></button>`;
     }).join("");
   }
   function updateBar() {
-    const n = countIn(step);
-    $("#step-count").textContent = n ? n + " " + plural(n, "marcado", "marcados") + " nesta etapa" : "";
+    $("#rev-count").textContent = `${rev.size} de ${total} revisados`;
+    const r = rev.has(step);
+    $("#review").setAttribute("aria-pressed", r);
+    $("#review").textContent = r ? "✓ Revisado" : "Revisei este mandamento";
     $("#bar-status").innerHTML = sel.size
       ? `<b>${sel.size}</b> ${plural(sel.size, "item marcado", "itens marcados")}`
       : "Nada marcado ainda";
@@ -94,6 +110,10 @@
   $("#prev").addEventListener("click", () => go(step - 1));
   $("#next").addEventListener("click", () => { step === total - 1 ? (location.hash = "lista") : go(step + 1); });
   $("#segs").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
+  $("#review").addEventListener("click", () => {
+    rev.has(step) ? rev.delete(step) : rev.add(step);
+    saveRev(); renderSegs(); updateBar();
+  });
   $("#opts").addEventListener("change", e => {
     const id = e.target.dataset && e.target.dataset.id;
     if (!id) return;
@@ -146,33 +166,114 @@
     catch (e) { toast("Não foi possível copiar"); }
   });
   $("#clear").addEventListener("click", () => {
-    const snap = { s: new Set(sel), n: notes, p: step };
-    sel.clear(); notes = ""; step = 0;
-    saveSel(); store.set(NKEY, ""); store.set(SKEY, 0);
+    const snap = { s: new Set(sel), n: notes, p: step, r: new Set(rev) };
+    clearAll();
     renderLista(); updateGlobal();
     toast("Lista limpa", "Desfazer", () => {
-      sel = snap.s; notes = snap.n; step = snap.p;
-      saveSel(); store.set(NKEY, notes); store.set(SKEY, step);
+      sel = snap.s; notes = snap.n; step = snap.p; rev = snap.r;
+      saveSel(); saveRev(); store.set(NKEY, notes); store.set(SKEY, step);
       renderLista(); updateGlobal();
     });
   });
+  function clearAll() {
+    sel.clear(); rev.clear(); notes = ""; step = 0;
+    saveSel(); saveRev(); store.set(NKEY, ""); store.set(SKEY, 0);
+  }
+
+  /* ---------- Como me confessar / "Já me confessei" ---------- */
+  function renderOracoes() {
+    $("#confessed").hidden = !sel.size && !notes.trim();
+    setSheet(false);
+  }
+  function setSheet(on) {
+    $("#sheet").hidden = !on;
+    $("#confessed").setAttribute("aria-expanded", on);
+    if (on) $("#sheet-no").focus();
+  }
+  $("#confessed").addEventListener("click", () => setSheet(true));
+  $("#sheet-no").addEventListener("click", () => { setSheet(false); $("#confessed").focus(); });
+  $("#sheet-yes").addEventListener("click", () => { clearAll(); location.hash = "fim"; });
+
+  /* ---------- Avaliação (estrelas, só no aparelho) ---------- */
+  function renderStars(key) {
+    const n = rating[key] || 0;
+    $("#stars-" + key).innerHTML = [1, 2, 3, 4, 5].map(i =>
+      `<button type="button" class="star${i <= n ? " on" : ""}" data-n="${i}" aria-label="Dar ${i} de 5 estrelas" aria-pressed="${i === n}">${i <= n ? "★" : "☆"}</button>`).join("");
+    $("#stars-" + key + "-l").textContent = n ? `Nota ${n} de 5. Obrigado!` : "Toque nas estrelas para avaliar";
+  }
+  $$(".stars").forEach(el => el.addEventListener("click", e => {
+    const b = e.target.closest("[data-n]");
+    if (!b) return;
+    const key = el.dataset.key;
+    rating[key] = +b.dataset.n;
+    store.set(AKEY, rating);
+    renderStars(key);
+  }));
+
+  /* ---------- Pesquisa (respostas ficam só no aparelho) ---------- */
+  const canSend = () => sug.size > 0 || sugOutra.trim().length > 0;
+  function updateSend() {
+    $("#sug-send").disabled = !canSend();
+    $("#sug-send").textContent = canSend() ? "Enviar sugestões" : "Escolha ao menos uma";
+  }
+  function renderPesquisa() {
+    $("#sug-opts").innerHTML = SUGESTOES.map((t, i) =>
+      `<label class="opt"><input type="checkbox" data-i="${i}"${sug.has(i) ? " checked" : ""}><span class="box" aria-hidden="true">${check}</span><span class="txt">${esc(t)}</span></label>`).join("");
+    $("#sug-outra").value = sugOutra;
+    updateSend();
+  }
+  $("#sug-opts").addEventListener("change", e => {
+    const i = e.target.dataset && e.target.dataset.i;
+    if (i == null) return;
+    e.target.checked ? sug.add(+i) : sug.delete(+i);
+    updateSend();
+  });
+  $("#sug-outra").addEventListener("input", e => { sugOutra = e.target.value; updateSend(); });
+  $("#survey").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!canSend()) return;
+    answers.push({
+      data: new Date().toISOString().slice(0, 10),
+      itens: SUGESTOES.filter((_, i) => sug.has(i)),
+      outra: sugOutra.trim().slice(0, 1000)
+    });
+    store.set(PKEY, answers);
+    sug = new Set(); sugOutra = "";
+    location.hash = "obrigado";
+  });
+  function renderObrigado() {
+    const last = answers[answers.length - 1];
+    const itens = last ? asArr(last.itens).map(String) : [];
+    const outra = last && typeof last.outra === "string" ? last.outra : "";
+    $("#sug-resumo").hidden = !last;
+    $("#sug-resumo").innerHTML = (itens.length ? `<ul class="sug-list">${itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "")
+      + (outra ? `<p class="sug-outra">“${esc(outra)}”</p>` : "");
+    const n = answers.length;
+    $("#sug-count").textContent = n ? `${n} ${plural(n, "sugestão anotada", "sugestões anotadas")} neste aparelho.` : "";
+    renderStars("pesquisa");
+  }
+
   // Impressão só onde o navegador permite (fora de moldura incorporada)
   try { if (window.top === window.self) { $("#print").hidden = false; $("#print").onclick = () => window.print(); } } catch (e) {}
 
   /* ---------- Rotas por #hash ---------- */
-  const VIEWS = ["inicio", "exame", "lista", "oracoes"];
+  const VIEWS = ["inicio", "exame", "lista", "oracoes", "fim", "pesquisa", "obrigado"];
   function route() {
     const h = (location.hash || "#inicio").slice(1);
     let v = "inicio";
     const m = /^exame(?:-(\d+))?$/.exec(h);
     if (m) { v = "exame"; if (m[1]) step = clamp(+m[1] - 1); store.set(SKEY, step); }
     else if (h === "lista" || h === "meus-pecados") v = "lista";
-    else if (h === "oracoes") v = "oracoes";
+    else if (VIEWS.includes(h)) v = h;
     VIEWS.forEach(k => { $("#v-" + k).hidden = k !== v; });
     document.body.dataset.view = v;
     $$(".tabs a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     if (v === "exame") renderExame();
     if (v === "lista") renderLista();
+    if (v === "oracoes") renderOracoes();
+    if (v === "fim") renderStars("exame");
+    if (v === "pesquisa") renderPesquisa();
+    if (v === "obrigado") renderObrigado();
     updateGlobal();
     window.scrollTo(0, 0);
     $("#main").focus({ preventScroll: true });
