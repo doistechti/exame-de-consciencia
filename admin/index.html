@@ -25,7 +25,11 @@
 <main class="wrap adm-main" id="main">
 
   <!-- LOGIN -->
-  <section id="v-login" hidden>
+  <section id="v-login" class="login-view" hidden>
+    <figure class="login-art">
+      <img src="../img/login-ilustracao.svg" alt="" width="480" height="560">
+    </figure>
+    <div class="login-col">
     <h1>Entrar</h1>
     <form id="login-form" class="adm-card login" novalidate>
       <label for="usuario">Usuário</label>
@@ -35,6 +39,7 @@
       <p class="adm-err" id="login-err" role="alert" hidden></p>
       <button class="btn primary" type="submit" id="login-btn">Entrar</button>
     </form>
+    </div>
   </section>
 
   <!-- PAINEL -->

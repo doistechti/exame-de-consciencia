@@ -32,3 +32,14 @@
 .adm-table .vazio{color:var(--mute);text-align:center;padding:24px}
 .adm-scroll{overflow-x:auto}
 .adm-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;color:var(--mute);font-size:.9rem}
+
+/* Login: ilustração ao lado do formulário */
+.login-view:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:48px;align-items:center;max-width:860px;margin:0 auto}
+.login-art{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.login-art img{display:block;width:100%;height:auto}
+.login-col .login{max-width:none}
+@media (max-width:760px){
+  .login-view:not([hidden]){grid-template-columns:1fr;gap:24px;max-width:420px}
+  .login-art{max-height:200px}
+  .login-art img{height:200px;object-fit:cover;object-position:center 30%}
+}
