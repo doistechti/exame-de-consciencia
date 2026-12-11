@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal da pesquisa — Exame de consciência</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+<header class="adm-head">
+  <div class="wrap adm-row">
+    <span class="brand">
+      <svg class="cross" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 3v26M9 11h14"/></svg>
+      <span>Portal da pesquisa</span>
+    </span>
+    <button class="btn" id="logout" type="button" hidden>Sair</button>
+  </div>
+</header>
+
+<main class="wrap adm-main" id="main">
+
+  <!-- LOGIN -->
+  <section id="v-login" hidden>
+    <h1>Entrar</h1>
+    <form id="login-form" class="adm-card login" novalidate>
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      <p class="adm-err" id="login-err" role="alert" hidden></p>
+      <button class="btn primary" type="submit" id="login-btn">Entrar</button>
+    </form>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="v-painel" hidden>
+    <h1>Respostas da pesquisa</h1>
+
+    <form id="filtro" class="adm-filter" novalidate>
+      <div><label for="de">De</label><input id="de" type="date"></div>
+      <div><label for="ate">Até</label><input id="ate" type="date"></div>
+      <button class="btn primary" type="submit">Filtrar</button>
+      <a class="btn" id="csv" href="#" download>Exportar CSV</a>
+    </form>
+    <p class="adm-err" id="painel-err" role="alert" hidden></p>
+
+    <div class="adm-kpis" id="kpis"></div>
+
+    <h2 class="label">Opções escolhidas</h2>
+    <div class="adm-card"><table class="adm-table" id="itens"><thead><tr><th scope="col">Opção</th><th scope="col" class="num">Escolhas</th><th scope="col" class="num">% das respostas</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="label">Respostas</h2>
+    <div class="adm-card adm-scroll"><table class="adm-table" id="respostas"><thead><tr><th scope="col">Data</th><th scope="col">Opções</th><th scope="col">Outra sugestão</th></tr></thead><tbody></tbody></table></div>
+    <div class="adm-pager">
+      <button class="btn" id="prev" type="button">Anteriores</button>
+      <span id="pagina" aria-live="polite"></span>
+      <button class="btn" id="next" type="button">Próximas</button>
+    </div>
+  </section>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
